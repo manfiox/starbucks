@@ -1,0 +1,205 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    margin: 0;
+    background-image: url("img/fundo.jpg");
+    background-position: center;
+    background-size: cover;
+    overflow: hidden; /* remove todas as barras de rolagem */
+    position: relative;
+    color: #fff;
+}
+
+.caixa-conteudo {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex: 1; /* faz o container ocupar o espaço disponível */
+    min-height: calc(100vh - 40px);
+    max-height: calc(100vh - 40px);
+    overflow: hidden; /* garante que conteúdo não gere scroll */
+}
+
+.caixa-textos {
+    max-width: 48%;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start; /* garante que o botão não estique na horizontal */
+}
+
+h2 {
+    color: #fff;
+    font-weight: 600;
+    /*Espessura da fonte */
+    font-size: clamp(28px, 4vw, 60px);
+    line-height: 1.05;
+}
+
+.texto-starbucks {
+    color: #017143;
+    font-weight: 900;
+    font-size: clamp(32px, 5vw, 70px);
+}
+
+.paragrafo {
+    font-size: clamp(14px, 1.6vw, 16px);
+    color: #fff;
+    margin-top: 12px;
+}
+
+.link-text {
+    margin-top: 16px;
+    color: rgba(255,255,255,0.9);
+    font-size: clamp(13px, 1.2vw, 15px);
+    max-width: 520px;
+}
+
+button {
+    background-color: #017143;
+    color: #fff;
+    margin-top: 30px;
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+    border-radius: 40px;
+    transition: 0.25s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    max-width: 220px; /* limita largura para não ficar muito larga */
+    white-space: nowrap;
+    box-sizing: border-box;
+    margin-left: 10px;
+}
+
+button:hover {
+    background-color: #00b368;
+    transform: scale(1.07);
+
+}
+
+.logo {
+    width: 80px;
+    max-width: 100%;
+    height: auto;
+    position: relative;
+    z-index: 5; /* garante que o logo fique sobre elementos decorativos */
+}
+
+.caixa-imagem {
+    max-width: 48%;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-top: 0;
+    /* usa variável CSS para deslocamento vertical controlado por JS
+       (evita cortes no topo/rodapé da viewport) */
+    align-self: flex-start;
+    --caixa-img-offset: 0px;
+    transform: translateY(var(--caixa-img-offset, 0px));
+    overflow: hidden;
+}
+
+.imagem-copo {
+    width: clamp(180px, 25vw, 340px);
+    max-width: 100%;
+    height: auto;
+}
+
+/* Transforms controlados por variáveis: translateY via --float-y (setado por JS)
+   e scale via --float-scale (ajustado no :hover). A transição é só para a escala
+   e rodará apenas em dispositivos que suportam hover. */
+.imagem-copo,
+.botao-menu {
+    --float-scale: 1;
+    --float-y: 0px;
+    transform: translateY(var(--float-y, 0)) scale(var(--float-scale, 1));
+    /* não colocamos transição aqui para o translate, que é animado por JS; apenas a escala/box-shadow tem transição */
+}
+
+@media (hover: hover) and (pointer: fine) {
+    /* aplicar scale apenas nos botões pequenos */
+    .botao-menu:hover {
+        --float-scale: 1.06;
+    }
+    .botao-menu {
+        transition: transform 220ms cubic-bezier(.2,.8,.2,1);
+    }
+}
+
+.caixa-menu {
+    position: absolute; /* tira do fluxo para não aumentar a altura da página */
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    justify-content: center;
+    z-index: 10;
+}
+
+.botao-menu {
+    width: 80px;
+    cursor: pointer;
+    margin: 10px;
+}
+
+
+.circulo {
+    background-color: #017143;
+    position: absolute;
+    top: -10%;
+    right: -10%;
+    width: 120%;
+    height: 120%;
+    clip-path: circle(35% at 85% 15%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Responsive: empilha em telas pequenas para evitar overflow */
+@media (max-width: 900px) {
+    body {
+        padding: 16px;
+    }
+    .caixa-conteudo {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: auto;
+    }
+    .caixa-textos, .caixa-imagem {
+        max-width: 100%;
+        width: 100%;
+    }
+    .caixa-imagem {
+        justify-content: center;
+        margin-top: 20px;
+        transform: translateY(0); /* desfazemos o translate em telas pequenas */
+        align-self: auto;
+    }
+    h2, .texto-starbucks {
+        text-align: center;
+    }
+    .caixa-textos {
+        align-items: center; /* centraliza botão em telas pequenas */
+        padding-top: 16px;
+        padding-bottom: 8px;
+    }
+}
